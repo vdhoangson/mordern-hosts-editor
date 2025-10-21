@@ -1,6 +1,6 @@
 {
   "name": "electron-vue-hosts-editor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A modern hosts file editor built with Electron, Vue 3, and Vuetify",
   "main": "main.js",
   "author": {
@@ -35,21 +35,21 @@
     "flag-icons": "^7.5.0",
     "sudo-prompt": "^9.2.1",
     "vite-plugin-vuetify": "^2.1.2",
-    "vue": "^3.3.0",
-    "vue-i18n": "9",
+    "vue": "^3.5.0",
+    "vue-i18n": "11.1.12",
     "vuetify": "^3.10.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^4.0.0",
+    "@vitejs/plugin-vue": "^6.0.1",
     "@vue/eslint-config-prettier": "^10.2.0",
-    "concurrently": "^8.0.0",
-    "cross-env": "^7.0.3",
-    "electron": "^26.0.0",
-    "electron-builder": "^24.0.0",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^38.3.0",
+    "electron-builder": "^26.0.12",
     "eslint-plugin-prettier": "^5.5.4",
     "prettier": "^3.6.2",
     "sass": "^1.92.1",
-    "vite": "^5.0.0"
+    "vite": "^7.1.11"
   },
   "build": {
     "appId": "vdhoangson.ModernHostsFileEditor",
@@ -71,15 +71,14 @@
         "nsis",
         "appx"
       ],
-      "icon": "build/icons/icon.ico",
+      "icon": "assets/icon.png",
       "requestedExecutionLevel": "asInvoker"
     },
     "linux": {
       "target": [
-        "AppImage",
         "deb"
       ],
-      "icon": "build/icons"
+      "icon": "assets"
     },
     "appx": {
       "identityName": "vdhoangson.ModernHostsFileEditor",
