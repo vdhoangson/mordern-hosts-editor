@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Modern Hosts Editor
+Comment=A modern hosts file editor built with Electron, Vue 3, and Vuetify
+GenericName=Hosts File Editor
+Exec=modern-hosts-editor %U
+Icon=${SNAP}/meta/gui/icon.png
+Terminal=false
+Categories=System;Utility;Network;
+Keywords=hosts;network;dns;editor;
+StartupNotify=true
+StartupWMClass=modern-hosts-editor

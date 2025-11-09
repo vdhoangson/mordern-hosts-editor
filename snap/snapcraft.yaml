@@ -1,26 +1,48 @@
 name: modern-hosts-editor
-base: core22
+base: core24
 version: '1.0.0'
-summary: A modern hosts file editor built with Electron, Vue 3, and Vuetify.
+summary: Modern Hosts Editor
 description: |
-  A cross-platform hosts editor with modern UI built using Electron and Vue.js.
+  A simple modern Electron app for managing your system hosts file.
 
 grade: stable
 confinement: strict
 
 apps:
-  hosts-editor:
-    command: modern-hosts-editor
-    extensions: [gnome]
+  modern-hosts-editor:
+    command: bin/desktop-launch $SNAP/modern-hosts-editor
+    environment:
+      # Bật cả hai mode để tương thích tối đa
+      ELECTRON_ENABLE_WAYLAND: '1'
+      # Nếu Wayland không có, Electron sẽ fallback về X11
+      XDG_RUNTIME_DIR: '$XDG_RUNTIME_DIR'
+      LIBGL_DRIVERS_PATH: '$SNAP/usr/lib/$SNAPCRAFT_ARCH_TRIPLET/dri'
+      LIBGL_ALWAYS_INDIRECT: '0'
+      LIBGL_ALWAYS_SOFTWARE: '0'
     plugs:
       - network
-      - home
-      - desktop
+      - network-bind
       - x11
       - wayland
+      - opengl
+      - home
+      - desktop
+      - desktop-legacy
+      - audio-playback
 
 parts:
-  hosts-editor:
-    plugin: electron
+  modern-hosts-editor:
+    plugin: dump
     source: .
-    electron-version: 38
+    stage-packages:
+      - libnss3
+      - libx11-6
+      - libxss1
+      - libxtst6
+      - libasound2
+      - libgl1
+      - libdrm2
+      - libgbm1
+      - libegl1
+      - libwayland-client0
+      - libwayland-egl1

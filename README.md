@@ -17,9 +17,43 @@ Download the latest release for your platform from the [Releases](https://github
 
 ### Installation
 
-1. Download the installer for your operating system
+#### Windows
+
+1. Download the `.exe` installer
 2. Run the installer and follow the setup wizard
-3. Launch the application from your applications menu
+3. Launch from Start Menu
+
+#### Linux
+
+**AppImage (Recommended)**
+
+```bash
+chmod +x modern-hosts-editor-*.AppImage
+./modern-hosts-editor-*.AppImage
+```
+
+**Debian/Ubuntu (deb)**
+
+```bash
+sudo dpkg -i modern-hosts-editor_*.deb
+sudo apt-get install -f  # Install dependencies if needed
+```
+
+**Fedora/RedHat (rpm)**
+
+```bash
+sudo rpm -i modern-hosts-editor-*.rpm
+```
+
+**Snap**
+
+```bash
+sudo snap install modern-hosts-editor --dangerous  # For local .snap file
+# OR from Snap Store (when published):
+# sudo snap install modern-hosts-editor
+```
+
+⚠️ **Note**: Snap may have graphics issues on some systems. See [SNAP_TROUBLESHOOTING.md](SNAP_TROUBLESHOOTING.md) for solutions. We recommend using AppImage if you encounter issues.
 
 ### Uninstallation
 

@@ -23,6 +23,8 @@
     "build:renderer": "vite build",
     "start": "electron . --trace-warnings",
     "build": "yarn build:renderer && electron-builder",
+    "build:linux": "yarn build:renderer && electron-builder --linux dir",
+    "build:snap": "yarn build:linux && snapcraft",
     "builder": "electron-builder",
     "uninstall": "node uninstall-standalone.js",
     "format": "prettier --write \"src/**/*.{js,vue,json,css,scss,md}\"",
