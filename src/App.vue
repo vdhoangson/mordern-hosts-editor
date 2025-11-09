@@ -30,6 +30,9 @@
 
     <!-- Notification Snackbar -->
     <NotificationSnackbar />
+
+    <!-- Update Notification -->
+    <UpdateNotification />
   </v-app>
 </template>
 
@@ -42,6 +45,7 @@ import { useNotification } from './composables/useNotification'
 const NotificationSnackbar = defineAsyncComponent(
   () => import('./components/NotificationSnackbar.vue')
 )
+const UpdateNotification = defineAsyncComponent(() => import('./components/UpdateNotification.vue'))
 const AppHeader = defineAsyncComponent(() => import('./components/layout/AppHeader.vue'))
 const HostsDataTable = defineAsyncComponent(() => import('./components/HostsDataTable.vue'))
 

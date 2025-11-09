@@ -1,0 +1,26 @@
+name: modern-hosts-editor
+base: core22
+version: '1.0.0'
+summary: A modern hosts file editor built with Electron, Vue 3, and Vuetify.
+description: |
+  A cross-platform hosts editor with modern UI built using Electron and Vue.js.
+
+grade: stable
+confinement: strict
+
+apps:
+  hosts-editor:
+    command: modern-hosts-editor
+    extensions: [gnome]
+    plugs:
+      - network
+      - home
+      - desktop
+      - x11
+      - wayland
+
+parts:
+  hosts-editor:
+    plugin: electron
+    source: .
+    electron-version: 38

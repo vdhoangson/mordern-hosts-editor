@@ -3,7 +3,7 @@ name: Build & Release
 on:
   push:
     tags:
-      - 'v*.*.*'
+      - "v*.*.*"
 permissions:
   contents: write
 
@@ -12,7 +12,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest] # Linux + Windows
+        os: [ubuntu-latest, windows-latest] # Linux + Windows only
 
     steps:
       - name: Checkout repo
@@ -22,7 +22,7 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 20
-          cache: 'yarn'
+          cache: "yarn"
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
@@ -52,7 +52,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         if: github.ref_type == 'tag'
         with:
-          files: dist/**/*.exe, dist/**/*.AppImage, dist/**/*.zip, dist/**/*.dmg, dist/**/*.appx
+          files: dist/**/*.exe, dist/**/*.AppImage, dist/**/*.zip, dist/**/*.appx, dist/**/*.deb, dist/**/*.rpm
           draft: false
           make_latest: true
           tag_name: ${{ github.ref_name }}

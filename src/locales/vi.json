@@ -47,5 +47,18 @@
   },
   "notification": {
     "close": "Đóng"
-  }
+  },
+  "update": {
+    "checking": "Đang kiểm tra cập nhật...",
+    "available": "Có bản cập nhật mới",
+    "notAvailable": "Không có bản cập nhật",
+    "upToDate": "Bạn đang sử dụng phiên bản mới nhất",
+    "newVersion": "Phiên bản {version} đã có sẵn",
+    "downloading": "Đang tải cập nhật",
+    "downloaded": "Đã tải xong bản cập nhật",
+    "readyToInstall": "Bản cập nhật đã sẵn sàng để cài đặt",
+    "error": "Lỗi cập nhật",
+    "checkFailed": "Không thể kiểm tra cập nhật"
+  },
+  "close": "Đóng"
 }

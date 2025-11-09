@@ -1,5 +1,5 @@
 {
-  "name": "electron-vue-hosts-editor",
+  "name": "modern-hosts-editor",
   "version": "1.1.0",
   "description": "A modern hosts file editor built with Electron, Vue 3, and Vuetify",
   "main": "main.js",
@@ -10,11 +10,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vdhoangson/electron-vue-hosts-editor.git"
+    "url": "https://github.com/vdhoangson/modern-hosts-editor.git"
   },
-  "homepage": "https://github.com/vdhoangson/electron-vue-hosts-editor",
+  "homepage": "https://github.com/vdhoangson/modern-hosts-editor",
   "bugs": {
-    "url": "https://github.com/vdhoangson/electron-vue-hosts-editor/issues"
+    "url": "https://github.com/vdhoangson/modern-hosts-editor/issues"
   },
   "scripts": {
     "dev:renderer": "vite",
@@ -32,6 +32,8 @@
   },
   "dependencies": {
     "@mdi/font": "^7.4.47",
+    "electron-log": "^5.4.3",
+    "electron-updater": "^6.6.2",
     "flag-icons": "^7.5.0",
     "sudo-prompt": "^9.2.1",
     "vite-plugin-vuetify": "^2.1.2",
@@ -64,6 +66,7 @@
       "hosts.js",
       "menu.js",
       "uninstall.js",
+      "updater.js",
       "package.json"
     ],
     "win": {
@@ -76,9 +79,18 @@
     },
     "linux": {
       "target": [
-        "deb"
+        "deb",
+        "rpm",
+        "snap",
+        "AppImage"
       ],
-      "icon": "assets"
+      "icon": "assets",
+      "category": "Utility"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "vdhoangson",
+      "repo": "electron-vue-hosts-editor"
     },
     "appx": {
       "identityName": "vdhoangson.ModernHostsFileEditor",

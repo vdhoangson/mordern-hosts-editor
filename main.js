@@ -4,6 +4,7 @@ const { pathToFileURL } = require('url')
 const { readHostsFile, writeHostsFile } = require('./hosts')
 const { createApplicationMenu } = require('./menu')
 const { uninstall, getUninstallInfo } = require('./uninstall')
+const { initUpdater, checkForUpdatesManually } = require('./updater')
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -19,6 +20,9 @@ function createWindow() {
 
   // Create application menu
   createApplicationMenu(win)
+
+  // Initialize auto-updater
+  initUpdater(win)
 
   const startUrl = process.env.ELECTRON_START_URL
   if (startUrl) {
@@ -110,4 +114,15 @@ ipcMain.handle('uninstall-app', async event => {
 
 ipcMain.handle('get-uninstall-info', () => {
   return getUninstallInfo()
+})
+
+// Auto-update functionality
+ipcMain.handle('check-for-updates', async () => {
+  try {
+    checkForUpdatesManually()
+    return { success: true }
+  } catch (error) {
+    console.error('Error checking for updates:', error)
+    throw error
+  }
 })

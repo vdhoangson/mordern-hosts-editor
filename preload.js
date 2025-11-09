@@ -28,4 +28,11 @@ contextBridge.exposeInMainWorld('api', {
   // Uninstall functionality
   uninstallApp: () => ipcRenderer.invoke('uninstall-app'),
   getUninstallInfo: () => ipcRenderer.invoke('get-uninstall-info'),
+  // Auto-update functionality
+  checkForUpdates: () => ipcRenderer.invoke('check-for-updates'),
+  onUpdateStatus: callback => {
+    const listener = (event, data) => callback(data)
+    ipcRenderer.on('update-status', listener)
+    return () => ipcRenderer.removeListener('update-status', listener)
+  },
 })

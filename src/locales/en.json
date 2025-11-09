@@ -47,5 +47,18 @@
   },
   "notification": {
     "close": "Close"
-  }
+  },
+  "update": {
+    "checking": "Checking for updates...",
+    "available": "Update Available",
+    "notAvailable": "No Updates Available",
+    "upToDate": "You are running the latest version",
+    "newVersion": "Version {version} is available",
+    "downloading": "Downloading Update",
+    "downloaded": "Update Downloaded",
+    "readyToInstall": "The update is ready to install",
+    "error": "Update Error",
+    "checkFailed": "Failed to check for updates"
+  },
+  "close": "Close"
 }

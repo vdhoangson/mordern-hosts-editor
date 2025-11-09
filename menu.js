@@ -1,4 +1,5 @@
 const { Menu, dialog, app, shell } = require('electron')
+const { checkForUpdatesManually } = require('./updater')
 
 function createApplicationMenu(mainWindow) {
   const template = [
@@ -31,7 +32,7 @@ function createApplicationMenu(mainWindow) {
         { type: 'separator' },
         {
           label: 'Exit',
-          accelerator: process.platform === 'darwin' ? 'Cmd+Q' : 'Ctrl+Q',
+          accelerator: 'Ctrl+Q',
           click: () => {
             app.quit()
           },
@@ -113,44 +114,12 @@ function createApplicationMenu(mainWindow) {
         {
           label: 'Check for Updates',
           click: () => {
-            dialog.showMessageBox(mainWindow, {
-              type: 'info',
-              title: 'Check for Updates',
-              message: 'Update Check',
-              detail: 'This feature is not implemented yet.',
-            })
+            checkForUpdatesManually()
           },
         },
       ],
     },
   ]
-
-  // macOS specific menu adjustments
-  if (process.platform === 'darwin') {
-    template.unshift({
-      label: app.getName(),
-      submenu: [
-        { role: 'about' },
-        { type: 'separator' },
-        { role: 'services' },
-        { type: 'separator' },
-        { role: 'hide' },
-        { role: 'hideothers' },
-        { role: 'unhide' },
-        { type: 'separator' },
-        { role: 'quit' },
-      ],
-    })
-
-    // Window menu adjustments for macOS
-    template[4].submenu = [
-      { role: 'close' },
-      { role: 'minimize' },
-      { role: 'zoom' },
-      { type: 'separator' },
-      { role: 'front' },
-    ]
-  }
 
   const menu = Menu.buildFromTemplate(template)
   Menu.setApplicationMenu(menu)

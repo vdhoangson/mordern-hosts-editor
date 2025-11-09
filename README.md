@@ -1,4 +1,4 @@
-# Electron Vue Hosts Editor
+# Modern Hosts Editor
 
 [![GitHub](https://img.shields.io/badge/GitHub-vdhoangson-181717?style=flat&logo=github)](https://github.com/vdhoangson)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@ A modern hosts file editor built with Electron, Vue 3, and Vuetify.
 
 ### Download
 
-Download the latest release for your platform from the [Releases](https://github.com/vdhoangson/electron-vue-hosts-editor/releases) page.
+Download the latest release for your platform from the [Releases](https://github.com/vdhoangson/modern-hosts-editor/releases) page.
 
 ### Installation
 
@@ -50,7 +50,6 @@ The uninstaller removes:
 ### System Requirements
 
 - **Windows**: Windows 10 or later
-- **macOS**: macOS 10.13 or later
 - **Linux**: Ubuntu 18.04+, Fedora 30+, or equivalent
 
 ## Features
@@ -62,6 +61,8 @@ The uninstaller removes:
 - 💾 **Auto-save**: Changes are saved with admin privileges when needed
 - 🔔 **Notifications**: Toast notifications for all operations
 - 🎨 **Dark/Light Theme**: Modern Material Design components
+- 🖼️ **Custom Icon**: Application icon displayed in window and taskbar
+- 🔄 **Auto-Update**: Automatic updates via GitHub Releases (see [Auto-Update Documentation](AUTO_UPDATE.md))
 
 ## 📖 Usage
 
@@ -103,7 +104,6 @@ The hosts file is a plain text file used by your operating system to map hostnam
 ### Hosts File Locations
 
 - **Windows**: `C:\Windows\System32\drivers\etc\hosts`
-- **macOS**: `/etc/hosts`
 - **Linux**: `/etc/hosts`
 
 ### Best Practices
@@ -153,11 +153,37 @@ yarn dev:electron     # Start Electron only
 yarn build           # Build and package application
 yarn start           # Run built application
 
+# Release (with auto-update)
+./release.sh 1.2.0   # Automated release process
+yarn builder -- --publish always  # Build and publish to GitHub
+
 # Code Quality
 yarn format           # Format code with Prettier
 yarn format:check     # Check code formatting
 yarn lint             # Lint code with ESLint
 yarn lint:fix         # Fix linting issues automatically
+```
+
+### Auto-Update
+
+The application includes automatic update functionality:
+
+- **Automatic Check**: Checks for updates 3 seconds after startup
+- **Manual Check**: Help → Check for Updates menu
+- **Download & Install**: Interactive dialogs guide users through the update process
+- **Background Updates**: Downloads updates without blocking the app
+
+For detailed information about auto-update configuration and release process, see [AUTO_UPDATE.md](AUTO_UPDATE.md).
+
+#### Quick Release
+
+```bash
+# Release a new version (e.g., 1.2.0)
+./release.sh 1.2.0
+
+# Or manually
+npm version 1.2.0
+npm run build -- --publish always
 ```
 
 ## Code Formatting
@@ -192,13 +218,12 @@ The application supports Vietnamese and English languages:
 - 🇻🇳 **Tiếng Việt** (Vietnamese)
 - 🇺🇸 **English**
 
-## Build Output
+### Build Output
 
 After running `yarn build`, the packaged application will be available in the `release/` directory:
 
-- **Windows**: `release/win-unpacked/HostsEditor.exe`
-- **macOS**: `release/HostsEditor.dmg`
-- **Linux**: `release/HostsEditor.AppImage`
+- **Windows**: `release/win-unpacked/modern-hosts-editor.exe`
+- **Linux**: `release/modern-hosts-editor.AppImage`
 
 ## Project Structure
 
@@ -206,8 +231,8 @@ After running `yarn build`, the packaged application will be available in the `r
 electron-vue-hosts-editor/
 ├── .github/
 │   └── FUNDING.yml              # GitHub Sponsors configuration
-├── build/
-│   └── icons/                   # Application icons for different platforms
+├── assets/
+│   └── icon.png                 # Application icon
 ├── screenshot/
 │   └── screenshot.png           # Application screenshot
 ├── src/
@@ -271,7 +296,7 @@ Support ongoing development with a coffee:
 ### 💰 Other Ways to Contribute
 
 - ⭐ **Star the repository** if you find it useful
-- 🐛 **Report bugs** and suggest features via [GitHub Issues](https://github.com/vdhoangson/electron-vue-hosts-editor/issues)
+- 🐛 **Report bugs** and suggest features via [GitHub Issues](https://github.com/vdhoangson/modern-hosts-editor/issues)
 - 🔧 **Submit pull requests** for improvements
 - 📢 **Share** the project with others who might benefit
 
@@ -284,7 +309,7 @@ We welcome contributions! Please feel free to submit a Pull Request. For major c
 ### Development Setup
 
 1. Fork the repository
-2. Clone your fork: `git clone https://github.com/your-username/electron-vue-hosts-editor.git`
+2. Clone your fork: `git clone https://github.com/your-username/modern-hosts-editor.git`
 3. Install dependencies: `yarn install`
 4. Start development: `yarn dev`
 5. Make your changes
